@@ -247,8 +247,8 @@ footer{padding:22px;text-align:center;color:var(--muted);border-top:1px solid va
   </section>
 
   <section>
-    <h2 class="reveal">دوستای عادی</h2>
-    <div class="small" id="normal"></div>
+    <h2 class="reveal">دوستام</h2>
+    <div class="small" id="friends"></div>
   </section>
 
   <section>
@@ -282,10 +282,12 @@ var CLOSE=[
   {id:'mrcombo',name:'MrCombo',d:'چای پرسن'},
   {id:'onlyice',name:'OnlyIce',d:'خودش ایسه، درونش آتیش'},
   {id:'tony',name:'Tony',d:'شومبول طلای برنامه‌نویس'}];
-var NORMAL=[
-  {id:'mohamad1987',name:'Mohamad1987',d:'این یارو خطریه، بازوهاش اندازه‌ی کله‌ست'},
-  {id:'tahaheydari',name:'Taha Heydari',d:'اینم سین می‌زنه، جواب نمی‌ده'},
-  {id:'amirldytuiop',name:'amirldytuiop',d:'اینم بچه‌ی خوبیه'}];
+var FRIENDS=[
+  {id:'himora',name:'Himora',d:'لامصب تو دو دقیقه دراما نکن ! '},
+  {id:'amirldytuiop',name:'amirldytuiop',d:'بیکار و مظلوم ترین'},
+  {id:'mgsp',name:'MGSP',d:'ادیتو حامله میکنه'},
+  {id:'tahaheydari',name:'Taha Heydari',d:'سین میزنه جواب نمیده ! '},
+  {id:'mohamad1987',name:'Mohamad1987',d:'بازو هاش اندازه کله منه '}];
 var FAQ=[
   {q:'چه محتوایی می‌سازی؟',a:'ماینکرفت؛ بیشتر بدوارز. توی آپارات می‌ذارم.'},
   {q:'دولوپر ولف یعنی چی؟',a:'یعنی توی ساخت ولف کلاینت دست دارم. سایتش wolfclient.ir هست، یه سر بزن.'},
@@ -306,7 +308,7 @@ var IC={flame:'<path d="M12 2c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 
   function pic(dir,id){return '<img src="images/'+dir+'/'+id+'.png" alt="" onerror="this.onerror=null;this.src=\'images/'+dir+'/'+id+'.svg\'">'}
   function friend(f,i){return '<div class="friend reveal '+(i%2?'r':'l')+'"><div class="av">'+pic('friends',f.id)+'</div><div><h3 dir="auto">'+f.name+'</h3><p>'+f.d+'</p></div></div>'}
   $('#close').innerHTML=CLOSE.map(friend).join('');
-  $('#normal').innerHTML=NORMAL.map(friend).join('');
+  $('#friends').innerHTML=FRIENDS.map(friend).join('');
   $('#soc').innerHTML=SOCIAL.map(function(s){return '<a class="s reveal p" href="'+s.u+'" target="_blank" rel="noopener"><div class="av">'+pic('social',s.id)+'</div><div><h3>'+s.name+'</h3><span>'+s.t+'</span></div></a>'}).join('');
   var KB=[];for(var q=0;q<24;q++){var a=q/24*6.2832,r=(q%2?48:92)+(Math.random()-.5)*14;KB.push((Math.cos(a)*r).toFixed(1)+','+(Math.sin(a)*r).toFixed(1))}KB=KB.join(' ');
   var BOMB='<div class="bomb"><svg class="b" viewBox="0 0 48 48"><path d="M8 29c0-8 6-14 14-14s15 6 15 14-6 15-15 15S8 37 8 29z"/><path d="M17 16l3-5h6l3 5"/><path class="fz" d="M26 11c3-3 7-2 9-6"/><path class="hl" d="M13 27c1-4 4-6 7-7"/><path class="sp2" d="M35 1v8M31 5h8M32 2l6 6M38 2l-6 6"/></svg><svg class="kb" viewBox="-100 -100 200 200"><polygon points="'+KB+'"/></svg><span class="kt">بوم!</span></div>';
